@@ -10,17 +10,20 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <div class="logo">DreamTrip</div>
+
   <ul class="nav-links">
-    <li>Home</li>
-    <li>Packages</li>
-    <li>Destinations</li>
-    <li>Contact</li>
+    <li onclick="scrollToSection('home')">Home</li>
+    <li onclick="scrollToSection('destinations')">Destinations</li>
+    <li onclick="scrollToSection('packages')">Packages</li>
+    <li onclick="scrollToSection('contact')">Contact</li>
   </ul>
+
   <button class="login-btn" onclick="goToAdminLogin()">Admin</button>
 </nav>
 
+
 <!-- HERO SECTION -->
-<section class="hero">
+<section class="hero" id="home">
   <div class="hero-content">
     <h1>Explore the World with Comfort & Care</h1>
     <p>Curated journeys, unforgettable memories</p>
@@ -44,7 +47,7 @@
 
 
 <!-- POPULAR DESTINATIONS -->
-<section class="destinations">
+<section class="destinations"  id="destinations">
   <h2>Popular Destinations</h2>
 
   <div class="cards">
@@ -87,7 +90,7 @@
 </div>
 
 
-<section id="packages" class="packages">
+<section id="packages" class="packages" id ="packages">
   <h2>🌎 Our Travel Packages</h2>
   <div class="package-cards" id="packageCards">
     <!-- Packages will be injected here via JS -->
@@ -97,7 +100,7 @@
 
 
 <!-- FOOTER -->
-<footer>
+<footer id="contact">
   <p>© 2026 DreamTrip Travel Agency</p>
 </footer>
 

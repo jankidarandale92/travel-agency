@@ -142,5 +142,13 @@ function searchPackages() {
   }
 }
 
+//navigation scroll/redirect
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
 
 
