@@ -26,7 +26,7 @@
     <p>Curated journeys, unforgettable memories</p>
     <div class="hero-buttons">
       <button class="primary-btn" onclick="goToPackages()">Explore Packages</button>
-      <button class="secondary-btn" onclick="openBookingSection()">Book Now</button>
+      <button class="secondary-btn" onclick="openBooking()">Book Now</button>
 
     </div>
   </div>
@@ -65,17 +65,24 @@
   </div>
 </section>
 
-<!-- BOOKING FORM -->
-<section class="booking" id="booking">
-  <h2>Book Your Trip</h2>
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="booking-modal">
 
-  <input id="name" placeholder="Full Name">
-  <input id="email" placeholder="Email">
-  <input id="destination" placeholder="Destination">
-  <input id="persons" placeholder="No. of Persons">
+  <div class="booking-box">
+    <span class="close-btn" onclick="closeBooking()">×</span>
 
-  <button onclick="bookTrip()">Submit</button>
-</section>
+    <h2>Book Your Trip</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="destination" placeholder="Destination">
+    <input id="persons" placeholder="No. of Persons">
+
+    <button onclick="bookTrip()">Submit</button>
+  </div>
+
+</div>
+
 
 <section id="packages" class="packages">
   <h2>🌎 Our Travel Packages</h2>

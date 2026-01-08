@@ -146,30 +146,53 @@ body {
   margin: 10px;
 }
 
-/* BOOKING */
-.booking {
-  background: white;
-  padding: 40px;
-  text-align: center;
-}
-
-.booking input {
-  display: block;
-  margin: 10px auto;
-  padding: 10px;
-  width: 300px;
-}
-
-.booking button {
-  padding: 10px 30px;
-  background: #28a745;
-  color: white;
-  border: none;
-}
-
-/* HIDE BOOKING SECTION INITIALLY */
-.booking {
+/* BOOKING MODAL BACKGROUND */
+.booking-modal {
   display: none;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* BOOKING CART */
+.booking-box {
+  background: white;
+  width: 400px;
+  padding: 25px;
+  border-radius: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+}
+
+.booking-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.booking-box button {
+  width: 100%;
+  padding: 10px;
+  background: #28a745;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
 
