@@ -1,3 +1,4 @@
+/* RESET & BASE STYLES */
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +7,9 @@
 }
 
 body {
-  background: #f5f7fa;
+  background: linear-gradient(135deg, #e0f7fa, #ffffff);
+  color: #333;
+  line-height: 1.6;
 }
 
 /* NAVBAR */
@@ -14,22 +17,19 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 15px 60px;
-
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.1);
 }
 
-
 .logo {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: bold;
-  color: #0056b3;
+  color: #0077b6;
 }
 
 .nav-links {
@@ -40,7 +40,7 @@ body {
 
 .nav-links li {
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 15px;
   position: relative;
   padding: 6px 0;
@@ -55,29 +55,34 @@ body {
   bottom: -6px;
   width: 0;
   height: 2px;
-  background-color: #0056b3;
+  background-color: #0077b6;
   transition: width 0.3s ease-in-out;
 }
 
-/* hover effects */
 .nav-links li:hover {
-  color: #0056b3;
+  color: #0077b6;
 }
 
 .nav-links li:hover::after {
   width: 100%;
 }
 
-
 .login-btn {
   padding: 8px 20px;
   border: none;
-  background: #0056b3;
+  background: #0077b6;
   color: white;
-  border-radius: 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-/* HERO */
+.login-btn:hover {
+  background: #005f8a;
+}
+
+/* HERO SECTION - Keep as is */
 .hero {
   height: 80vh;
   background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
@@ -94,6 +99,7 @@ body {
 
 .hero-content h1 {
   font-size: 50px;
+  font-weight: 700;
 }
 
 .hero-content p {
@@ -107,6 +113,7 @@ body {
   border: none;
   border-radius: 30px;
   cursor: pointer;
+  font-weight: 600;
 }
 
 .primary-btn {
@@ -123,13 +130,11 @@ body {
   justify-content: center;
   align-items: center;
   gap: 12px;
-   background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
   padding: 18px 25px;
-  margin-top: -45px;
+  margin: -45px auto 30px auto;
   width: 60%;
-  margin-left: auto;
-  margin-right: auto;
   border-radius: 50px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
@@ -144,48 +149,56 @@ body {
 }
 
 .search-bar input:focus {
-  border-color: #0056b3;
+  border-color: #0077b6;
 }
 
 .search-bar button {
-  background: #0056b3;
+  background: #0077b6;
   color: white;
   border: none;
   padding: 12px 25px;
   border-radius: 30px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .search-bar button:hover {
-  background: #003f8a;
+  background: #005f8a;
 }
 
-
-/* DESTINATIONS */
+/* DESTINATIONS SECTION */
 .destinations {
-  padding: 60px;
+  padding: 60px 20px;
   text-align: center;
+}
+
+.destinations h2 {
+  font-size: 36px;
+  color: #0077b6;
+  margin-bottom: 40px;
+  font-weight: 700;
 }
 
 .cards {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 30px;
-  margin-top: 30px;
+  gap: 25px;
 }
 
 .card {
   background: white;
-  border-radius: 10px;
+  border-radius: 15px;
   overflow: hidden;
-  width: 250px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-  transition: transform 0.3s;
+  width: 260px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
   transform: translateY(-10px);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.2);
 }
 
 .card img {
@@ -195,10 +208,18 @@ body {
 }
 
 .card h3 {
-  margin: 10px;
+  margin: 12px;
+  font-size: 20px;
+  color: #0077b6;
 }
 
-/* BOOKING MODAL BACKGROUND */
+.card p {
+  margin: 0 12px 12px 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* BOOKING MODAL */
 .booking-modal {
   display: none;
   position: fixed;
@@ -207,7 +228,6 @@ body {
   background: rgba(0, 0, 0, 0.6);
 }
 
-/* BOOKING CART */
 .booking-box {
   background: white;
   width: 400px;
@@ -223,21 +243,28 @@ body {
 
 .booking-box input {
   width: 100%;
-  padding: 10px;
-  margin: 10px 0;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
 .booking-box button {
   width: 100%;
-  padding: 10px;
-  background: #28a745;
+  padding: 12px;
+  background: #0056b3;
   border: none;
   color: white;
-  border-radius: 8px;
+  border-radius: 12px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-/* CLOSE BUTTON */
+.booking-box button:hover {
+  background: #005278;
+}
+
 .close-btn {
   position: absolute;
   top: 12px;
@@ -247,60 +274,27 @@ body {
   font-weight: bold;
 }
 
-
 /* FOOTER */
 footer {
   background: #002244;
   color: white;
   text-align: center;
-  padding: 15px;
-}
-/* PACKAGES SECTION */
-.packages {
-  padding: 60px;
-  text-align: center;
-  background: #f5f7fa;
+  padding: 20px;
+  font-size: 15px;
 }
 
-.packages h2 {
-  font-size: 32px;
-  margin-bottom: 30px;
-}
-
-.package-cards {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-}
-
-.package-card {
-  background: white;
-  padding: 25px;
-  width: 260px;
-  border-radius: 10px;
-  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-  transition: transform 0.3s;
-}
-
-.package-card:hover {
-  transform: translateY(-8px);
-}
-
-.package-card h3 {
-  margin-bottom: 10px;
-  color: #0056b3;
-}
 /* PACKAGES SECTION */
 .packages {
   padding: 60px 20px;
   text-align: center;
-  background: linear-gradient(120deg, #e0f7fa, #fff);
+  background: linear-gradient(135deg, #e0f7fa, #ffffff);
 }
 
 .packages h2 {
   font-size: 36px;
   margin-bottom: 40px;
-  color: #0056b3;
+  color: #0077b6;
+  font-weight: 700;
 }
 
 .package-cards {
@@ -322,17 +316,19 @@ footer {
 
 .package-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.2);
 }
 
 .package-card h3 {
   margin: 10px 0 5px;
   color: #0077b6;
+  font-size: 20px;
 }
 
 .package-card p {
   font-size: 14px;
   margin: 5px 0;
+  color: #555;
 }
 
 .package-card button {
@@ -342,11 +338,64 @@ footer {
   border: none;
   background: #ff6f61;
   color: white;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .package-card button:hover {
   background: #e05550;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 1024px) {
+  .navbar {
+    padding: 15px 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .search-bar {
+    width: 80%;
+  }
+
+  .cards, .package-cards {
+    gap: 15px;
+  }
+
+  .card, .package-card {
+    width: 220px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cards, .package-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero {
+    padding-left: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
 }
