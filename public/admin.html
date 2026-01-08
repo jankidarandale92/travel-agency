@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard | DreamTrip</title>
+  <link rel="stylesheet" href="style.css">
+
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    .logout-btn {
+      background: black;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #333;
+      color: white;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+    /* ADD PACKAGE BUTTON */
+.add-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #0056b3;
+}
+
+/* MODAL BACKGROUND */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+/* MODAL BOX */
+.modal-content {
+  background: white;
+  width: 400px;
+  margin: 8% auto;
+  padding: 25px;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #0056b3;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.modal-content button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: #28a745;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN PROTECTION -->
+<script>
+  if (!localStorage.getItem("isAdminLoggedIn")) {
+    window.location.href = "/admin-login.html";
+  }
+</script>
+
+<header>
+  <h1>Admin Dashboard – Bookings</h1>
+  <div style="display:flex; gap:10px;">
+    <button class="add-btn" onclick="openPackageForm()">➕ Add Package</button>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Destination</th>
+      <th>Persons</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="bookingTable"></tbody>
+</table>
+
+<!-- Add Package Modal -->
+<div id="packageModal" class="modal">
+  <div class="modal-content">
+
+    <span class="close" onclick="closePackageForm()">&times;</span>
+
+    <h2>Add New Package</h2>
+
+    <input type="text" id="pkgTitle" placeholder="Package Title">
+    <input type="text" id="pkgDesc" placeholder="Description">
+    <input type="number" id="pkgPrice" placeholder="Price">
+    <input type="number" id="pkgDays" placeholder="Number of Days">
+    <input type="text" id="pkgImage" placeholder="Image URL">
+
+    <button onclick="addPackage()">Add Package</button>
+
+  </div>
+</div>
+
+<!-- Existing Packages delete -->
+<section class="admin-section">
+  <h2>Existing Packages</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="packageTable"></tbody>
+  </table>
+</section>
+
+
+
+<script>
+  async function addPackage() {
+    const title = document.getElementById("pkgTitle").value;
+    const description = document.getElementById("pkgDesc").value;
+    const price = document.getElementById("pkgPrice").value;
+    const days = document.getElementById("pkgDays").value;
+    const image = document.getElementById("pkgImage").value;
+    
+
+
+    if (!title || !description || !price || !image || !days) {
+    alert("Please fill all package details");
+    return;
+   }
+
+    try {
+      const res = await fetch("/packages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, description, price, image, days })
+      });
+      const data = await res.json();
+    alert(data.message);
+
+    // ✅ CLEAR FORM FIELDS
+    title.value = "";
+    desc.value = "";
+    price.value = "";
+    days.value = "";
+    image.value = "";
+
+    // ✅ CLOSE MODAL
+    closePackageForm();
+
+  } catch (error) {
+    alert("Error adding package");
+  }
+
+  }
+</script>
+
+<script>
+  // Load all bookings
+  function loadBookings() {
+    fetch("/bookings")
+      .then(res => res.json())
+      .then(data => {
+        const table = document.getElementById("bookingTable");
+        table.innerHTML = "";
+
+        data.forEach(booking => {
+          table.innerHTML += `
+            <tr>
+              <td>${booking.name}</td>
+              <td>${booking.email}</td>
+              <td>${booking.destination}</td>
+              <td>${booking.persons}</td>
+              <td>
+                <button class="delete-btn"
+                  onclick="deleteBooking('${booking._id}')">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      });
+  }
+
+  // Delete booking
+  function deleteBooking(id) {
+    if (!confirm("Are you sure you want to delete this booking?")) return;
+
+    fetch(`/bookings/${id}`, { method: "DELETE" })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        loadBookings();
+      });
+  }
+
+  // Logout admin
+  function logout() {
+    localStorage.removeItem("isAdminLoggedIn");
+    window.location.href = "/admin-login.html";
+  }
+
+  loadBookings();
+
+  function openPackageForm() {
+  document.getElementById("packageModal").style.display = "block";
+}
+
+function closePackageForm() {
+  document.getElementById("packageModal").style.display = "none";
+}
+
+
+</script>
+
+<script>
+function loadPackages() {
+  fetch("/packages")
+    .then(res => res.json())
+    .then(data => {
+      const table = document.getElementById("packageTable");
+      table.innerHTML = "";
+
+      data.forEach(pkg => {
+        table.innerHTML += `
+          <tr id="pkg-${pkg._id}">
+            <td>${pkg.title}</td>
+            <td>₹${pkg.price}</td>
+            <td>
+              <button class="delete-btn"
+                onclick="deletePackage('${pkg._id}')">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    });
+}
+
+function deletePackage(id) {
+  if (!confirm("Are you sure you want to delete this package?")) return;
+
+  fetch(`/packages/${id}`, { method: "DELETE" })
+    .then(res => {
+      if (!res.ok) throw new Error("Delete failed");
+      return res.json();
+    })
+    .then(data => {
+      alert(data.message);
+
+      const row = document.getElementById(`pkg-${id}`);
+      if (row) row.remove();
+    })
+    .catch(err => {
+      alert("Failed to delete package");
+      console.error(err);
+    });
+}
+
+loadPackages();
+</script>
+
+
+
+</body>
+</html>
