@@ -105,5 +105,42 @@ function clearBookingForm() {
 }
 
 
+function searchPackages() {
+  const destination = document
+    .getElementById("searchDestination")
+    .value
+    .toLowerCase();
+
+  if (!destination) {
+    alert("Please enter a destination");
+    return;
+  }
+
+  // Scroll to packages section
+  document.getElementById("packages").scrollIntoView({
+    behavior: "smooth",
+  });
+
+  // Filter packages
+  const cards = document.querySelectorAll(".package-card");
+
+  let found = false;
+
+  cards.forEach((card) => {
+    const title = card.querySelector("h3").innerText.toLowerCase();
+
+    if (title.includes(destination)) {
+      card.style.display = "block";
+      found = true;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  if (!found) {
+    alert("No packages found for this destination");
+  }
+}
+
 
 
